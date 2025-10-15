@@ -60,7 +60,7 @@ function App() {
     console.log("Sending payload:", JSON.stringify(payload, null, 2));
 
     try {
-      const res = await axios.post("/move", payload, {
+      const res = await axios.post("https://marsroverbackend.onrender.com/move", payload, {
         headers: { "Content-Type": "application/json" },
       });
       console.log("API Response:", res.data);
