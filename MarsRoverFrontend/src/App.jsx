@@ -76,7 +76,7 @@ function App() {
         );
       } else if (error.request) {
         alert(
-          "Error: No response from server. Is the backend running on http://localhost:8085?"
+          "Error: No response from server. Is the backend running at https://marsroverbackend.onrender.com?"
         );
       } else {
         alert(`Error: ${error.message}`);
