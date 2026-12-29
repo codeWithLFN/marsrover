@@ -1,16 +1,29 @@
-# React + Vite
+# Mars Rover Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React/Vite interface for a Mars Rover challenge API. Users set the grid limits, add or remove rovers, specify each rover's initial coordinates, direction and commands, then deploy them and view the API response. The UI checks initial positions against the grid bounds before submission.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+React, Vite, Tailwind CSS and Axios.
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js and npm. From this directory:
 
-## Expanding the ESLint configuration
+```bash
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL printed by Vite.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the build |
+| `npm run lint` | ESLint checks |
+
+## API integration
+
+The frontend posts JSON to the `/move` endpoint configured in `src/App.jsx`, with `gridX`, `gridY`, and a `rovers` array containing each rover's `x`, `y`, `direction` and `commands`. The checked-in URL targets a hosted backend; successful deployment depends on that backend being available. For local integration, adjust the endpoint in the source to your development API. The rover movement logic is not implemented in this repository.
